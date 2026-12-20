@@ -1,15 +1,9 @@
 import Foundation
 import Observation
 
-/// Represents one attempt at a workout: a target rep count, a rope to
-/// count against, and a lifecycle from idle → armed → inProgress →
-/// summary.
-///
-/// This type is the single source of truth for workout state. Views
-/// render off `state`; `BluetoothScanner` remains unaware of workouts
-/// (it just reports raw cumulative counts). WorkoutSession bridges
-/// the two by observing a chosen peripheral's counter and advancing
-/// its own state as validation and rep notifications arrive.
+/// Represents one workout attempt and owns the authoritative jump count.
+/// Bluetooth supplies raw cumulative counts; this session handles cadence,
+/// fallback estimation, reconciliation, and workout completion.
 @Observable
 @MainActor
 final class WorkoutSession {
@@ -17,20 +11,9 @@ final class WorkoutSession {
     // MARK: - State
 
     enum State: Equatable {
-
-        /// No workout in progress.
         case idle
-
-        /// User has committed to a target and rope, but the rope's
-        /// counter is not yet validated. Waiting for the first
-        /// parseable rep notification.
         case armed(target: Int)
-
-        /// Actively counting.
         case inProgress(current: Int, target: Int, baseline: Int)
-
-        /// Workout has terminated. The associated `WorkoutSummary`
-        /// describes how it ended and with what totals.
         case summary(WorkoutSummary)
     }
 
@@ -38,45 +21,103 @@ final class WorkoutSession {
 
     private(set) var state: State = .idle
 
-    // MARK: - Private
+    // MARK: - Dependencies
 
-    /// The peripheral being observed. Non-nil while `state` is
-    /// `.armed` or `.inProgress`; nil in `.idle` and `.summary`.
+    /// Inject a controllable clock in tests; production defaults to wall time.
+    @ObservationIgnored
+    private let now: () -> Date
+
+    // MARK: - Counting
+
+    private var jumpRateEstimator = JumpRateEstimator()
+    private var lastKnownJumpRate: Double?
+
+    /// The authoritative workout count, independent of BLE counter resets.
+    private var workoutCount = 0
+
+    /// The peripheral being observed during an active workout.
     private var peripheral: DiscoveredPeripheral?
+
+    // MARK: - Fallback
+
+    /// Periodically refreshes the displayed count during BLE loss.
+    private var fallbackTask: Task<Void, Never>?
+    private var fallbackRate: Double?
+    private var fallbackStartCount = 0
+    private var fallbackStartDate: Date?
+
+    // MARK: - BLE reconciliation
+
+    private var bleAnchorCount: Int?
+    private var workoutCountAtBLEAnchor = 0
+    private var lastHealthyBLECount: Int?
+    private var workoutCountAtLastHealthyBLE = 0
+    private var needsBLEReconciliation = false
+    
+    var isUsingCalculatedCadence: Bool {
+        guard case .inProgress = state else {
+            return false
+        }
+
+        return fallbackRate != nil
+    }
+    
 
     // MARK: - Lifecycle
 
-    init() {}
+    init(now: @escaping () -> Date = Date.init) {
+        self.now = now
+    }
 
     // MARK: - Public API
 
-    /// Begin a workout attempt.
     func arm(target: Int, peripheral: DiscoveredPeripheral) {
         precondition(target > 0, "Workout target must be positive; got \(target)")
         precondition(state == .idle, "arm() called from non-idle state: \(state)")
 
         self.peripheral = peripheral
+        workoutCount = 0
+        lastKnownJumpRate = nil
+
+        bleAnchorCount = nil
+        workoutCountAtBLEAnchor = 0
+        lastHealthyBLECount = nil
+        workoutCountAtLastHealthyBLE = 0
+        needsBLEReconciliation = false
+
+        jumpRateEstimator.reset()
 
         if peripheral.hasValidatedCumulativeCount {
+            let baseline = peripheral.repCount
+            jumpRateEstimator.record(cumulativeCount: baseline, at: now())
+
             state = .inProgress(
                 current: 0,
                 target: target,
-                baseline: peripheral.repCount
+                baseline: baseline
             )
-            print("🏋️ WorkoutSession → inProgress (rope already validated; baseline: \(peripheral.repCount), target: \(target))")
         } else {
             state = .armed(target: target)
-            print("🏋️ WorkoutSession → armed (target: \(target); waiting for counter validation)")
         }
 
         observePeripheral()
     }
 
-    /// End the current workout and return to `.idle`. Safe to call
-    /// from any state.
     func reset() {
+        stopFallback()
+
+        bleAnchorCount = nil
+        workoutCountAtBLEAnchor = 0
+        lastHealthyBLECount = nil
+        workoutCountAtLastHealthyBLE = 0
+        needsBLEReconciliation = false
+
+        jumpRateEstimator.reset()
+        lastKnownJumpRate = nil
+        workoutCount = 0
         peripheral = nil
         state = .idle
+
         print("🏋️ WorkoutSession → idle (reset)")
     }
 
@@ -88,10 +129,6 @@ final class WorkoutSession {
         withObservationTracking {
             _ = peripheral.hasValidatedCumulativeCount
             _ = peripheral.repCount
-            // 5A.8: also observe connection lifecycle so a mid-workout
-            // disconnect terminates the session with a .disconnected
-            // summary instead of leaving us stuck in .armed/.inProgress
-            // pointing at a dead peripheral.
             _ = peripheral.connectionState
         } onChange: { [weak self] in
             Task { @MainActor [weak self] in
@@ -101,57 +138,116 @@ final class WorkoutSession {
         }
     }
 
-    private func handlePeripheralChange() {
+    // MARK: - Fallback
+
+    private func startFallback(rate: Double) {
+        guard rate.isFinite, rate > 0, fallbackTask == nil else { return }
+
+        fallbackRate = rate
+        fallbackStartCount = workoutCount
+        fallbackStartDate = now()
+
+        print("🏋️ Fallback started (rate: \(rate) jumps/sec, starting count: \(workoutCount))")
+
+        fallbackTask = Task { @MainActor [weak self] in
+            while !Task.isCancelled {
+                do {
+                    try await Task.sleep(nanoseconds: 250_000_000)
+                } catch {
+                    break
+                }
+
+                guard !Task.isCancelled, let self else { break }
+                self.updateFallbackCount()
+            }
+        }
+    }
+
+    /// Internal so tests can advance an injected clock and tick immediately.
+    /// Production calls this from the fallback task every 250 milliseconds.
+    func updateFallbackCount() {
+        guard
+            let rate = fallbackRate,
+            let startDate = fallbackStartDate,
+            case .inProgress(_, let target, let baseline) = state
+        else {
+            if fallbackTask != nil { stopFallback() }
+            return
+        }
+
+        let elapsed = max(0, now().timeIntervalSince(startDate))
+        let estimatedJumps = Int((rate * elapsed).rounded(.down))
+        let estimatedCount = fallbackStartCount + estimatedJumps
+
+        workoutCount = max(workoutCount, estimatedCount)
+        let current = workoutCount
+
+        if current >= target {
+            stopFallback()
+            state = .summary(
+                WorkoutSummary(
+                    resultType: .completed,
+                    finalCount: current,
+                    target: target
+                )
+            )
+            print("🏋️ WorkoutSession → summary(.completed) via fallback (final: \(current))")
+        } else {
+            state = .inProgress(
+                current: current,
+                target: target,
+                baseline: baseline
+            )
+        }
+    }
+
+    private func stopFallback() {
+        fallbackTask?.cancel()
+        fallbackTask = nil
+        fallbackRate = nil
+        fallbackStartDate = nil
+        fallbackStartCount = 0
+        print("🏋️ Fallback stopped")
+    }
+
+    // MARK: - BLE state processing
+
+    /// Internal for deterministic state-transition tests.
+    func handlePeripheralChange() {
         guard let peripheral else { return }
 
-        // 5A.8 (revised): a peripheral is only trustworthy when it's
-        // fully .ready AND has validated its cumulative counter. Any
-        // other combination during .armed/.inProgress means the rope
-        // has dropped out from under us — even if connectionState
-        // hasn't caught up to .disconnected yet in this observation
-        // tick. Treating "not healthy" as "disconnect" (rather than
-        // waiting specifically for .disconnected) closes a race where
-        // repCount is reset to 0 in one dispatch and connectionState
-        // is flipped in a later one: without this guard,
-        // WorkoutSession would compute current = 0 - baseline and land
-        // in .inProgress with a negative count, then potentially miss
-        // the connectionState change on re-registration and get stuck
-        // there.
         let peripheralIsHealthy =
-            peripheral.connectionState == .ready
-            && peripheral.hasValidatedCumulativeCount
+            peripheral.connectionState == .ready &&
+            peripheral.hasValidatedCumulativeCount
 
         if !peripheralIsHealthy {
             switch state {
             case .armed(let target):
-                // .armed legitimately means "healthy but not yet
-                // validated," so a peripheral that's still .ready but
-                // hasn't sent "Starting..." yet is fine to keep
-                // waiting on. Only bail if the connection itself has
-                // gone bad.
                 if peripheral.connectionState != .ready {
-                    let summary = WorkoutSummary(
-                        resultType: .disconnected,
-                        finalCount: 0,
-                        target: target
+                    state = .summary(
+                        WorkoutSummary(
+                            resultType: .disconnected,
+                            finalCount: 0,
+                            target: target
+                        )
                     )
-                    state = .summary(summary)
-                    print("🏋️ WorkoutSession → summary(.disconnected) from .armed (target: \(target))")
-                    return
+                    print("🏋️ WorkoutSession → summary(.disconnected) from .armed")
                 }
+                return
 
-            case .inProgress(let current, let target, _):
-                // Preserve the last known good count. Do NOT recompute
-                // from peripheral.repCount here — it may have been
-                // reset to 0 as part of the disconnect, and using it
-                // would give a nonsense negative finalCount.
-                let summary = WorkoutSummary(
-                    resultType: .disconnected,
-                    finalCount: current,
-                    target: target
-                )
-                state = .summary(summary)
-                print("🏋️ WorkoutSession → summary(.disconnected) from .inProgress (final: \(current), target: \(target))")
+            case .inProgress:
+                if !needsBLEReconciliation {
+                    needsBLEReconciliation = true
+                    let rate = jumpRateEstimator.rate(at: now())
+                        ?? lastKnownJumpRate
+
+                    if let rate {
+                        startFallback(rate: rate)
+                    } else {
+                        print("🏋️ BLE unavailable; no cadence available for fallback")
+                    }
+                }
+                // An active workout remains active during BLE loss.
                 return
 
             case .idle, .summary:
@@ -159,50 +255,110 @@ final class WorkoutSession {
             }
         }
 
+        // Only resume BLE counting when both connection and counter are valid.
+        if fallbackTask != nil {
+            stopFallback()
+        }
+
         switch state {
         case .idle, .summary:
             break
 
         case .armed(let target):
-            // Reachable only when peripheralIsHealthy is true, i.e.
-            // .ready AND validated — so this is exactly the moment to
-            // start counting.
+            let rawCount = peripheral.repCount
+
+            jumpRateEstimator.reset()
+            jumpRateEstimator.record(cumulativeCount: rawCount, at: now())
+            lastKnownJumpRate = nil
+
+            bleAnchorCount = rawCount
+            workoutCountAtBLEAnchor = workoutCount
+            lastHealthyBLECount = rawCount
+            workoutCountAtLastHealthyBLE = workoutCount
+            needsBLEReconciliation = false
+
             state = .inProgress(
-                current: 0,
+                current: workoutCount,
                 target: target,
-                baseline: peripheral.repCount
+                baseline: rawCount
             )
-            print("🏋️ WorkoutSession → inProgress (baseline: \(peripheral.repCount), target: \(target))")
+            print("🏋️ WorkoutSession → inProgress (baseline: \(rawCount), target: \(target))")
 
         case .inProgress(_, let target, let baseline):
-            // Belt-and-suspenders clamp. A negative "current" is never
-            // meaningful — it can only arise if peripheral.repCount
-            // ends up lower than the baseline we captured when we
-            // entered .inProgress. In practice that means the
-            // firmware's counter was reset (or otherwise moved
-            // backwards) out from under us.
-            //
-            // Ordinarily the peripheralIsHealthy guard above will have
-            // already routed a real disconnect to
-            // .summary(.disconnected) before we get here. But there's
-            // no way to prove that guard covers every possible future
-            // ordering of observation callbacks — and if it ever
-            // doesn't, we'd rather render a stuck "0 / target" for a
-            // frame than a "-1 / target" that also crashes the
-            // ProgressView with an out-of-bounds warning. Clamping is
-            // cheap and monotonic-safe: once we've legitimately
-            // counted a rep, we never want the displayed count to go
-            // backwards.
-            let rawCurrent = peripheral.repCount - baseline
-            let current = max(0, rawCurrent)
+            let rawCount = peripheral.repCount
+
+            // A workout may have begun with an already-validated counter.
+            if bleAnchorCount == nil {
+                bleAnchorCount = baseline
+                workoutCountAtBLEAnchor = 0
+                lastHealthyBLECount = baseline
+                workoutCountAtLastHealthyBLE = 0
+            }
+
+            if needsBLEReconciliation {
+                let previousRaw = lastHealthyBLECount ?? baseline
+
+                if rawCount >= previousRaw {
+                    // Continuous BLE counter: compare true BLE progress
+                    // with the estimated progress during disconnection.
+                    let bleJumps = rawCount - previousRaw
+                    let bleTotal = workoutCountAtLastHealthyBLE + bleJumps
+                    workoutCount = max(workoutCount, bleTotal)
+                } else {
+                    // Reset BLE counter: preserve fallback progress.
+                    print("🏋️ BLE counter reset detected on reconnect")
+                }
+
+                bleAnchorCount = rawCount
+                workoutCountAtBLEAnchor = workoutCount
+                needsBLEReconciliation = false
+
+                jumpRateEstimator.reset()
+                jumpRateEstimator.record(cumulativeCount: rawCount, at: now())
+                lastKnownJumpRate = nil
+
+                print("🏋️ BLE reconciled; workout count: \(workoutCount)")
+            } else {
+                let previousRaw = lastHealthyBLECount ?? rawCount
+
+                if rawCount < previousRaw {
+                    bleAnchorCount = rawCount
+                    workoutCountAtBLEAnchor = workoutCount
+
+                    jumpRateEstimator.reset()
+                    jumpRateEstimator.record(cumulativeCount: rawCount, at: now())
+                    lastKnownJumpRate = nil
+                    print("🏋️ BLE counter reset detected while connected")
+                } else {
+                    jumpRateEstimator.record(
+                        cumulativeCount: rawCount,
+                        at: now()
+                    )
+
+                    if let rate = jumpRateEstimator.rate(at: now()) {
+                        lastKnownJumpRate = rate
+                    }
+
+                    let anchor = bleAnchorCount ?? rawCount
+                    let bleJumps = max(0, rawCount - anchor)
+                    let newCount = workoutCountAtBLEAnchor + bleJumps
+                    workoutCount = max(workoutCount, newCount)
+                }
+            }
+
+            lastHealthyBLECount = rawCount
+            workoutCountAtLastHealthyBLE = workoutCount
+
+            let current = workoutCount
 
             if current >= target {
-                let summary = WorkoutSummary(
-                    resultType: .completed,
-                    finalCount: current,
-                    target: target
+                state = .summary(
+                    WorkoutSummary(
+                        resultType: .completed,
+                        finalCount: current,
+                        target: target
+                    )
                 )
-                state = .summary(summary)
                 print("🏋️ WorkoutSession → summary(.completed) (final: \(current), target: \(target))")
             } else {
                 state = .inProgress(

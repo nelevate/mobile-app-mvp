@@ -21,11 +21,43 @@
 			remoteGlobalIDString = CEEA0A9F30275EE000902D49;
 			remoteInfo = HelloWorld;
 		};
+		C3C2064B309D828000B83D97 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CEEA0A9830275EE000902D49 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CEEA0A9F30275EE000902D49;
+			remoteInfo = HelloWorld;
+		};
+		C3C2066130A3EDB100B83D97 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CEEA0A9830275EE000902D49 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CEEA0A9F30275EE000902D49;
+			remoteInfo = HelloWorld;
+		};
+		C3C2067630A3F57600B83D97 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CEEA0A9830275EE000902D49 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CEEA0A9F30275EE000902D49;
+			remoteInfo = HelloWorld;
+		};
+		C3C206B330A4220B00B83D97 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CEEA0A9830275EE000902D49 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CEEA0A9F30275EE000902D49;
+			remoteInfo = HelloWorld;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		C33075C8308EBE7D009F97C7 /* BluetoothScannerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BluetoothScannerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C3C204A9308EC8AA00B83D97 /* BluetoothManagerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BluetoothManagerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C3C20647309D828000B83D97 /* JumpRateEstimatorTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = JumpRateEstimatorTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C3C2065D30A3EDB100B83D97 /* WorkoutSessionTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WorkoutSessionTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C3C2067030A3F57600B83D97 /* WorkoutViewTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WorkoutViewTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C3C206AF30A4220B00B83D97 /* HealthProfileTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HealthProfileTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CEEA0AA030275EE000902D49 /* HelloWorld.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HelloWorld.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -35,9 +67,34 @@
 			path = BluetoothScannerTests;
 			sourceTree = "<group>";
 		};
+		C3A4B12230D0CD310072E017 /* New Folder */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "New Folder";
+			sourceTree = "<group>";
+		};
 		C3C204AA308EC8AA00B83D97 /* BluetoothManagerTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = BluetoothManagerTests;
+			sourceTree = "<group>";
+		};
+		C3C20648309D828000B83D97 /* JumpRateEstimatorTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = JumpRateEstimatorTests;
+			sourceTree = "<group>";
+		};
+		C3C2065E30A3EDB100B83D97 /* WorkoutSessionTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = WorkoutSessionTests;
+			sourceTree = "<group>";
+		};
+		C3C2067130A3F57600B83D97 /* WorkoutViewTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = WorkoutViewTests;
+			sourceTree = "<group>";
+		};
+		C3C206A330A421AD00B83D97 /* MockHealthProfileServiceTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MockHealthProfileServiceTests;
 			sourceTree = "<group>";
 		};
 		CEEA0AA230275EE000902D49 /* HelloWorld */ = {
@@ -56,6 +113,34 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		C3C204A6308EC8AA00B83D97 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C3C20644309D828000B83D97 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C3C2065A30A3EDB100B83D97 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C3C2066D30A3F57600B83D97 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C3C206AC30A4220B00B83D97 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -86,7 +171,12 @@
 				CEEA0AA230275EE000902D49 /* HelloWorld */,
 				C33075C9308EBE7D009F97C7 /* BluetoothScannerTests */,
 				C3C204AA308EC8AA00B83D97 /* BluetoothManagerTests */,
+				C3C20648309D828000B83D97 /* JumpRateEstimatorTests */,
+				C3C2065E30A3EDB100B83D97 /* WorkoutSessionTests */,
+				C3C2067130A3F57600B83D97 /* WorkoutViewTests */,
+				C3C206A330A421AD00B83D97 /* MockHealthProfileServiceTests */,
 				CEEA0AA130275EE000902D49 /* Products */,
+				C3A4B12230D0CD310072E017 /* New Folder */,
 			);
 			sourceTree = "<group>";
 		};
@@ -96,6 +186,10 @@
 				CEEA0AA030275EE000902D49 /* HelloWorld.app */,
 				C33075C8308EBE7D009F97C7 /* BluetoothScannerTests.xctest */,
 				C3C204A9308EC8AA00B83D97 /* BluetoothManagerTests.xctest */,
+				C3C20647309D828000B83D97 /* JumpRateEstimatorTests.xctest */,
+				C3C2065D30A3EDB100B83D97 /* WorkoutSessionTests.xctest */,
+				C3C2067030A3F57600B83D97 /* WorkoutViewTests.xctest */,
+				C3C206AF30A4220B00B83D97 /* HealthProfileTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -140,6 +234,7 @@
 				C3C204AE308EC8AA00B83D97 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
+				C3A4B12230D0CD310072E017 /* New Folder */,
 				C3C204AA308EC8AA00B83D97 /* BluetoothManagerTests */,
 			);
 			name = BluetoothManagerTests;
@@ -147,6 +242,95 @@
 			);
 			productName = BluetoothManagerTests;
 			productReference = C3C204A9308EC8AA00B83D97 /* BluetoothManagerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		C3C20646309D828000B83D97 /* JumpRateEstimatorTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C3C2064D309D828000B83D97 /* Build configuration list for PBXNativeTarget "JumpRateEstimatorTests" */;
+			buildPhases = (
+				C3C20643309D828000B83D97 /* Sources */,
+				C3C20644309D828000B83D97 /* Frameworks */,
+				C3C20645309D828000B83D97 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C3C2064C309D828000B83D97 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C3C20648309D828000B83D97 /* JumpRateEstimatorTests */,
+			);
+			name = JumpRateEstimatorTests;
+			packageProductDependencies = (
+			);
+			productName = JumpRateEstimatorTests;
+			productReference = C3C20647309D828000B83D97 /* JumpRateEstimatorTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		C3C2065C30A3EDB100B83D97 /* WorkoutSessionTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C3C2066330A3EDB100B83D97 /* Build configuration list for PBXNativeTarget "WorkoutSessionTests" */;
+			buildPhases = (
+				C3C2065930A3EDB100B83D97 /* Sources */,
+				C3C2065A30A3EDB100B83D97 /* Frameworks */,
+				C3C2065B30A3EDB100B83D97 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C3C2066230A3EDB100B83D97 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C3C2065E30A3EDB100B83D97 /* WorkoutSessionTests */,
+			);
+			name = WorkoutSessionTests;
+			packageProductDependencies = (
+			);
+			productName = WorkoutSessionTests;
+			productReference = C3C2065D30A3EDB100B83D97 /* WorkoutSessionTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		C3C2066F30A3F57600B83D97 /* WorkoutViewTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C3C2067830A3F57600B83D97 /* Build configuration list for PBXNativeTarget "WorkoutViewTests" */;
+			buildPhases = (
+				C3C2066C30A3F57600B83D97 /* Sources */,
+				C3C2066D30A3F57600B83D97 /* Frameworks */,
+				C3C2066E30A3F57600B83D97 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C3C2067730A3F57600B83D97 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C3C2067130A3F57600B83D97 /* WorkoutViewTests */,
+			);
+			name = WorkoutViewTests;
+			packageProductDependencies = (
+			);
+			productName = WorkoutViewTests;
+			productReference = C3C2067030A3F57600B83D97 /* WorkoutViewTests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		C3C206AE30A4220B00B83D97 /* HealthProfileTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C3C206B530A4220B00B83D97 /* Build configuration list for PBXNativeTarget "HealthProfileTests" */;
+			buildPhases = (
+				C3C206AB30A4220B00B83D97 /* Sources */,
+				C3C206AC30A4220B00B83D97 /* Frameworks */,
+				C3C206AD30A4220B00B83D97 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C3C206B430A4220B00B83D97 /* PBXTargetDependency */,
+			);
+			name = HealthProfileTests;
+			packageProductDependencies = (
+			);
+			productName = HealthProfileTests;
+			productReference = C3C206AF30A4220B00B83D97 /* HealthProfileTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 		CEEA0A9F30275EE000902D49 /* HelloWorld */ = {
@@ -189,6 +373,22 @@
 						CreatedOnToolsVersion = 26.1;
 						TestTargetID = CEEA0A9F30275EE000902D49;
 					};
+					C3C20646309D828000B83D97 = {
+						CreatedOnToolsVersion = 26.1;
+						TestTargetID = CEEA0A9F30275EE000902D49;
+					};
+					C3C2065C30A3EDB100B83D97 = {
+						CreatedOnToolsVersion = 26.1;
+						TestTargetID = CEEA0A9F30275EE000902D49;
+					};
+					C3C2066F30A3F57600B83D97 = {
+						CreatedOnToolsVersion = 26.1;
+						TestTargetID = CEEA0A9F30275EE000902D49;
+					};
+					C3C206AE30A4220B00B83D97 = {
+						CreatedOnToolsVersion = 26.1;
+						TestTargetID = CEEA0A9F30275EE000902D49;
+					};
 					CEEA0A9F30275EE000902D49 = {
 						CreatedOnToolsVersion = 26.6;
 					};
@@ -211,6 +411,10 @@
 				CEEA0A9F30275EE000902D49 /* HelloWorld */,
 				C33075C7308EBE7D009F97C7 /* BluetoothScannerTests */,
 				C3C204A8308EC8AA00B83D97 /* BluetoothManagerTests */,
+				C3C20646309D828000B83D97 /* JumpRateEstimatorTests */,
+				C3C2065C30A3EDB100B83D97 /* WorkoutSessionTests */,
+				C3C2066F30A3F57600B83D97 /* WorkoutViewTests */,
+				C3C206AE30A4220B00B83D97 /* HealthProfileTests */,
 			);
 		};
 /* End PBXProject section */
@@ -224,6 +428,34 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		C3C204A7308EC8AA00B83D97 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C3C20645309D828000B83D97 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C3C2065B30A3EDB100B83D97 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C3C2066E30A3F57600B83D97 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C3C206AD30A4220B00B83D97 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -254,6 +486,34 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C3C20643309D828000B83D97 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C3C2065930A3EDB100B83D97 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C3C2066C30A3F57600B83D97 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C3C206AB30A4220B00B83D97 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		CEEA0A9C30275EE000902D49 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -274,6 +534,26 @@
 			target = CEEA0A9F30275EE000902D49 /* HelloWorld */;
 			targetProxy = C3C204AD308EC8AA00B83D97 /* PBXContainerItemProxy */;
 		};
+		C3C2064C309D828000B83D97 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CEEA0A9F30275EE000902D49 /* HelloWorld */;
+			targetProxy = C3C2064B309D828000B83D97 /* PBXContainerItemProxy */;
+		};
+		C3C2066230A3EDB100B83D97 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CEEA0A9F30275EE000902D49 /* HelloWorld */;
+			targetProxy = C3C2066130A3EDB100B83D97 /* PBXContainerItemProxy */;
+		};
+		C3C2067730A3F57600B83D97 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CEEA0A9F30275EE000902D49 /* HelloWorld */;
+			targetProxy = C3C2067630A3F57600B83D97 /* PBXContainerItemProxy */;
+		};
+		C3C206B430A4220B00B83D97 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CEEA0A9F30275EE000902D49 /* HelloWorld */;
+			targetProxy = C3C206B330A4220B00B83D97 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
@@ -292,6 +572,7 @@
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_INCLUDE_PATHS = "$(inherited)";
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -314,6 +595,7 @@
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_INCLUDE_PATHS = "$(inherited)";
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -358,6 +640,187 @@
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HelloWorld.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/HelloWorld";
+			};
+			name = Release;
+		};
+		C3C2064E309D828000B83D97 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = C9S6FUYQ8Q;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 1.0;
+				OTHER_SWIFT_FLAGS = "-Xcc -fmodule-map-file=$(PROJECT_DIR)/HelloWorld/libs/module.modulemap";
+				PRODUCT_BUNDLE_IDENTIFIER = nelevate.JumpRateEstimatorTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HelloWorld.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/HelloWorld";
+			};
+			name = Debug;
+		};
+		C3C2064F309D828000B83D97 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = C9S6FUYQ8Q;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 1.0;
+				OTHER_SWIFT_FLAGS = "";
+				"OTHER_SWIFT_FLAGS[arch=*]" = "";
+				PRODUCT_BUNDLE_IDENTIFIER = nelevate.JumpRateEstimatorTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HelloWorld.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/HelloWorld";
+			};
+			name = Release;
+		};
+		C3C2066430A3EDB100B83D97 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = C9S6FUYQ8Q;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 1.0;
+				OTHER_SWIFT_FLAGS = "-Xcc -fmodule-map-file=$(PROJECT_DIR)/HelloWorld/libs/module.modulemap";
+				PRODUCT_BUNDLE_IDENTIFIER = nelevate.WorkoutSessionTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HelloWorld.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/HelloWorld";
+			};
+			name = Debug;
+		};
+		C3C2066530A3EDB100B83D97 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = C9S6FUYQ8Q;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = nelevate.WorkoutSessionTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HelloWorld.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/HelloWorld";
+			};
+			name = Release;
+		};
+		C3C2067930A3F57600B83D97 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = C9S6FUYQ8Q;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = nelevate.WorkoutViewTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = HelloWorld;
+			};
+			name = Debug;
+		};
+		C3C2067A30A3F57600B83D97 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = C9S6FUYQ8Q;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = nelevate.WorkoutViewTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = HelloWorld;
+			};
+			name = Release;
+		};
+		C3C206B630A4220B00B83D97 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = C9S6FUYQ8Q;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = nelevate.HealthProfileTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_INCLUDE_PATHS = "";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HelloWorld.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/HelloWorld";
+			};
+			name = Debug;
+		};
+		C3C206B730A4220B00B83D97 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = C9S6FUYQ8Q;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = nelevate.HealthProfileTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_INCLUDE_PATHS = "";
+				"SWIFT_INCLUDE_PATHS[arch=*]" = "";
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -425,6 +888,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_INCLUDE_PATHS = "\"$(inherited) $(PROJECT_DIR)/HelloWorld/libs\"";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
 			name = Debug;
@@ -482,6 +946,7 @@
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_INCLUDE_PATHS = "\"$(inherited) $(PROJECT_DIR)/HelloWorld/libs\"";
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
@@ -491,12 +956,16 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = HelloWorld/HelloWorld.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = C9S6FUYQ8Q;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = "";
+				"HEADER_SEARCH_PATHS[arch=*]" = "$(PROJECT_DIR)/HelloWorld/libs";
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Nelevate uses Bluetooth to find and connect to your Pulse Rope and compatible fitness sensors.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Nelevate reads your age and latest recorded body weight from Apple Health to personalize workout metrics.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -507,6 +976,10 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/HelloWorld/libs",
+				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.nelevate.HelloWorld;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -514,6 +987,7 @@
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				"SWIFT_INCLUDE_PATHS[arch=*]" = "$(PROJECT_DIR)/HelloWorld/libs";
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -525,12 +999,16 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = HelloWorld/HelloWorld.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = C9S6FUYQ8Q;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = "";
+				"HEADER_SEARCH_PATHS[arch=*]" = "$(PROJECT_DIR)/HelloWorld/libs";
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Nelevate uses Bluetooth to find and connect to your Pulse Rope and compatible fitness sensors.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Nelevate reads your age and latest recorded body weight from Apple Health to personalize workout metrics.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -541,6 +1019,10 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/HelloWorld/libs",
+				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.nelevate.HelloWorld;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -548,6 +1030,7 @@
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				"SWIFT_INCLUDE_PATHS[arch=*]" = "$(PROJECT_DIR)/HelloWorld/libs";
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -571,6 +1054,42 @@
 			buildConfigurations = (
 				C3C204B0308EC8AA00B83D97 /* Debug */,
 				C3C204B1308EC8AA00B83D97 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C3C2064D309D828000B83D97 /* Build configuration list for PBXNativeTarget "JumpRateEstimatorTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C3C2064E309D828000B83D97 /* Debug */,
+				C3C2064F309D828000B83D97 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C3C2066330A3EDB100B83D97 /* Build configuration list for PBXNativeTarget "WorkoutSessionTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C3C2066430A3EDB100B83D97 /* Debug */,
+				C3C2066530A3EDB100B83D97 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C3C2067830A3F57600B83D97 /* Build configuration list for PBXNativeTarget "WorkoutViewTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C3C2067930A3F57600B83D97 /* Debug */,
+				C3C2067A30A3F57600B83D97 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C3C206B530A4220B00B83D97 /* Build configuration list for PBXNativeTarget "HealthProfileTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C3C206B630A4220B00B83D97 /* Debug */,
+				C3C206B730A4220B00B83D97 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -70,7 +70,8 @@ struct WorkoutContainerView: View {
                 // rather than an overload of this one.
                 session.reset()
                 dismiss()
-            }
+            },
+            isUsingCalculatedCadence: session.isUsingCalculatedCadence
         )
     }
 }

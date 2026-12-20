@@ -9,6 +9,7 @@ struct WorkoutView: View {
     let state: WorkoutSession.State
     let onStart: (Int) -> Void
     let onReset: () -> Void
+    var isUsingCalculatedCadence = false
 
     // MARK: - Local state
 
@@ -123,6 +124,7 @@ struct WorkoutView: View {
                 .font(.system(size: 72, weight: .bold, design: .rounded))
                 .monospacedDigit()
                 .contentTransition(.numericText(value: Double(current)))
+                .accessibilityIdentifier("workoutCounter")
 
             ProgressView(value: fraction)
                 .progressViewStyle(.linear)
@@ -130,7 +132,18 @@ struct WorkoutView: View {
 
             Button("Cancel", role: .destructive, action: onReset)
                 .buttonStyle(.bordered)
+                .accessibilityIdentifier("cancelWorkoutButton")
                 .padding(.top)
+            if isUsingCalculatedCadence {
+                Label(
+                    "Device disconnected. Using calculated cadence.",
+                    systemImage: "wifi.slash"
+                )
+                .font(.footnote)
+                .foregroundStyle(.orange)
+                .multilineTextAlignment(.center)
+                .padding(.top, 12)
+            }
         }
     }
 

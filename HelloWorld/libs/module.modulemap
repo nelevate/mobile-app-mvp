@@ -1,0 +1,4 @@
+module PCLinkLibKit {
+    umbrella header "PCLinkLibDemoS-Bridging-Header.h"
+    export *
+}

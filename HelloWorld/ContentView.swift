@@ -19,10 +19,17 @@ import CoreBluetooth
 struct ContentView: View {
 
     // A single scanner instance owned by this view's lifetime.
-    @State private var scanner = BluetoothScanner()
+    @State private var scanner: BluetoothManager
+
+    init(scanner: BluetoothManager = BluetoothManager()) {
+        _scanner = State(initialValue: scanner)
+    }
 
     /// ID of the peripheral whose workout screen is currently pushed.
     @State private var openWorkoutForID: UUID?
+
+    /// Selected rope remains available even if discovery entries change.
+    @State private var activeWorkoutPeripheral: DiscoveredPeripheral?
 
     var body: some View {
         NavigationStack {
@@ -82,11 +89,14 @@ struct ContentView: View {
             .navigationTitle("Nelevate BLE Prototype")
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(item: $openWorkoutForID) { id in
-                if let device = scanner.discoveredDevices.first(where: {
-                    $0.id == id
-                }) {
+                if let device = activeWorkoutPeripheral, device.id == id {
                     WorkoutContainerView(peripheral: device)
                         .id(id)
+                }
+            }
+            .onChange(of: openWorkoutForID) { _, newValue in
+                if newValue == nil {
+                    activeWorkoutPeripheral = nil
                 }
             }
         }
@@ -142,6 +152,7 @@ struct ContentView: View {
                             scanner.connect(to: device)
 
                         case .ready:
+                            activeWorkoutPeripheral = device
                             openWorkoutForID = device.id
 
                         case .connecting, .connected:
